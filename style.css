@@ -6,8 +6,8 @@
 
 body {
     overflow: hidden;
-    background: #f5f5f5;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: #0a0a0f;
+    font-family: 'Courier New', monospace;
 }
 
 canvas {
@@ -19,12 +19,18 @@ canvas {
     top: 40px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 28px;
-    font-weight: 300;
-    letter-spacing: 12px;
-    color: #333;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 14px;
+    color: #00ffff;
     z-index: 10;
     pointer-events: none;
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #00ffff,
+        0 0 80px #0088ff;
+    animation: flicker 3s infinite;
 }
 
 #instructions {
@@ -34,8 +40,20 @@ canvas {
     transform: translateX(-50%);
     font-size: 14px;
     font-weight: 400;
-    letter-spacing: 2px;
-    color: #999;
+    letter-spacing: 3px;
+    color: #ff00ff;
     z-index: 10;
     pointer-events: none;
+    text-shadow:
+        0 0 5px #ff00ff,
+        0 0 10px #ff00ff;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; }
+    93% { opacity: 0.8; }
+    94% { opacity: 1; }
+    96% { opacity: 0.9; }
+    97% { opacity: 1; }
 }
